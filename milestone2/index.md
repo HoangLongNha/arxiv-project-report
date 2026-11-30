@@ -54,10 +54,10 @@ Hệ thống được phát triển theo mô hình phân tầng module độc l�
 
 | Thành viên | MSSV | Vai trò chính | Module phụ trách | Sản phẩm cốt lõi bàn giao |
 | :--- | :--- | :--- | :--- | :--- |
-| **TV1** | Đang cập nhật | Kiến trúc trưởng, Hợp đồng & Orchestrator | `parsing/resolver.py`<br>`pipeline/parse.py` | Hợp đồng MS2, Bộ ghép mã nguồn TeX đa file, CLI điều phối `--stage parse`, Quản lý checkpoint & SHA-256 Resume. |
-| **TV2** | Đang cập nhật | Phân tích Cấu trúc Phân cấp (Hierarchy Parser) | `parsing/hierarchy.py` | Ngăn xếp quản lý thứ bậc tiêu đề $O(N)$, Nhận diện tiêu đề định dạng PRL (`\textcolor+\textbf`), Trích xuất nút lá và cây sơ bộ `raw_tree.json`. |
+| **TV1** | 24120372 | Kiến trúc trưởng, Hợp đồng & Orchestrator | `parsing/resolver.py`<br>`pipeline/parse.py` | Hợp đồng MS2, Bộ ghép mã nguồn TeX đa file, CLI điều phối `--stage parse`, Quản lý checkpoint & SHA-256 Resume. |
+| **TV2** | 24120072 | Phân tích Cấu trúc Phân cấp (Hierarchy Parser) | `parsing/hierarchy.py` | Ngăn xếp quản lý thứ bậc tiêu đề $O(N)$, Nhận diện tiêu đề định dạng PRL (`\textcolor+\textbf`), Trích xuất nút lá và cây sơ bộ `raw_tree.json`. |
 | **TV3** | 24120318 | Chuẩn hóa Văn bản & Phân đoạn Câu (Normalization) | `parsing/normalization.py` | Pipeline làm sạch TeX đa tầng, Masking toán học tức thời (Private Use Area), Phân đoạn câu bảo vệ thực thể, Cây chuẩn hóa `normalized_tree.json`. |
-| **TV4** | Đang cập nhật | Trích xuất BibTeX & Khử trùng lặp Xuyên phiên bản | `parsing/bibliography.py`<br>`parsing/deduplication.py` | Bộ phân tích `\bibitem` regex + `.bib`, Khử trùng lặp 2 cấp (References & Toàn văn), Đổi tên `\cite{}`, Xuất 3 bảng dữ liệu và `occurrences.json`. |
+| **TV4** | 23122031 | Trích xuất BibTeX & Khử trùng lặp Xuyên phiên bản | `parsing/bibliography.py`<br>`parsing/deduplication.py` | Bộ phân tích `\bibitem` regex + `.bib`, Khử trùng lặp 2 cấp (References & Toàn văn), Đổi tên `\cite{}`, Xuất 3 bảng dữ liệu và `occurrences.json`. |
 | **TV5** | 24120330 | Thẩm định Chất lượng, Đo lường & Báo cáo | `reporting/milestone2/validation.py`<br>`export/benchmark.py` | Động cơ kiểm định QA nghiêm ngặt, Đối chiếu đa tập (Multiset Equivalence), Giám sát tài nguyên nền (`psutil`), Jupyter Book Report. |
 
 ---
