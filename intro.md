@@ -36,7 +36,7 @@ Nhóm xây dựng corpus source LaTeX theo phiên bản, metadata bài báo và 
 
 Trang web báo cáo được tổ chức thành các chương mục logic:
 1. [**Milestone 1 — Thu thập Dữ liệu & Trích xuất Metadata**](milestone1/index.md): Báo cáo chi tiết quá trình thu thập 25.000 bài báo, kiểm tra tính toàn vẹn và đo lường tài nguyên.
-2. [**Milestone 2 — Phân tích Cú pháp Phân cấp & Khử trùng lặp**](milestone2/index.md): Báo cáo chi tiết đường ống 5 trạm phân tích cú pháp phân cấp, chuẩn hóa và khử trùng lặp dữ liệu TeX.
+2. [**Milestone 2 — Phân tích Cú pháp Phân cấp & Khử trùng lặp**](milestone2/index.ipynb): Báo cáo chi tiết đường ống 5 trạm phân tích cú pháp phân cấp, chuẩn hóa và khử trùng lặp dữ liệu TeX.
    - [Mục tiêu & Luồng xử lý Dữ liệu](milestone2/introduction.md)
    - [Phương pháp Triển khai & Hợp đồng Kỹ thuật](milestone2/methodology.md)
    - [Thống kê Phân tích Cú pháp & Khử trùng lặp (Notebook)](milestone2/statistics.ipynb)
@@ -49,7 +49,7 @@ Trang web báo cáo được tổ chức thành các chương mục logic:
 ## 4. Liên kết Dự án & Mã nguồn
 
 - [Báo cáo Milestone 1](milestone1/index.md)
-- [Báo cáo Milestone 2](milestone2/index.md)
+- [Báo cáo Milestone 2](milestone2/index.ipynb)
 - **Mã nguồn pipeline chính (Source Code):** [GitHub: LeoTkiet/arxiv-data-science](https://github.com/LeoTkiet/arxiv-data-science)
 - **Repository báo cáo (Report Repository):** [GitHub: HoangLongNha/arxiv-project-report](https://github.com/HoangLongNha/arxiv-project-report)
 - **Đề bài & Quy định chính thức:** [HCMUS CS Lab Book — Project Statements](https://hcmus-cs-ta.github.io/lab-book/intro-ds/statement/)
