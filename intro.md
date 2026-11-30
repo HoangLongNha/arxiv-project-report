@@ -15,8 +15,8 @@ Nhóm xây dựng corpus source LaTeX theo phiên bản, metadata bài báo và 
   Nhóm đã xử lý phạm vi 25.000 ID, xác định 40.683 phiên bản và ghi nhận 1.005.198 quan hệ tham khảo trong bộ corpus MS1 đã chốt. Kết quả kiểm định toàn nhóm đạt 98,56%. Báo cáo phân tích phương pháp thu thập, source/corpus, metadata và references, cùng thực nghiệm kích thước trước/sau lọc hình và hiệu năng trên Google Colab CPU-only.
 - **Milestone 2 — Hierarchical Parsing, Normalization & Cross-version Deduplication:**  
   Phân tích cú pháp TeX đa file, xây dựng cây phân cấp ngữ nghĩa ($\text{Document} \rightarrow \text{Section} \rightarrow \text{Sentences} \mid \text{Formulas} \mid \text{Figures}$), chuẩn hóa biểu diễn toán học và văn bản, trích xuất BibTeX, khử trùng lặp 2 cấp độ xuyên phiên bản, và xuất bản 3 bảng dữ liệu quan hệ (`elements`, `hierarchy`, `bibtex`). Trên toàn bộ 25.000 bài báo (40.677 phiên bản) của cả 5 thành viên chạy trên Google Colab CPU-only, pipeline đã chứng nhận hoàn tất và vượt kiểm định QA **18.241 bài (`72,96%`)** — gồm **16.321 bài (`65,28%`)** phân tích TeX thành công và **1.920 bài (`7,68%`)** PDF-only (`no_source`) — đồng thời ghi nhận minh bạch **6.759 bài (`27,04%`)** chưa hoàn tất (`incomplete`) cùng phân rã nguyên nhân theo từng trạm. Quá trình khử trùng lặp giúp giảm **33,04%** số phần tử (`9.821.396` → `6.576.538`) và **38,36%** số mục BibTeX (`1.424.979` → `878.307`).
-- **Milestone 3 — Citation Matching, Intent Classification & Knowledge Graph:**  
-  Đối sánh thực thể trích dẫn, phân loại mục đích trích dẫn trong văn cảnh, và xây dựng đồ thị tri thức khoa học học thuật.
+- **Milestone 3 — Reference Matching Pipeline:**\
+  Đối sánh các mục BibTeX của Milestone 2 với metadata tài liệu tham khảo thu thập ở Milestone 1 trong cùng bài báo. Pipeline gồm làm sạch dữ liệu, gán nhãn, xây dựng đặc trưng, huấn luyện mô hình và đánh giá bằng MRR@5; kết quả Top-5 được lưu trong bảng `predictions`.
 
 ---
 
@@ -25,8 +25,8 @@ Nhóm xây dựng corpus source LaTeX theo phiên bản, metadata bài báo và 
 | Thành viên | MSSV | Vai trò chính trong Dự án | Trọng tâm Milestone 1 | Trọng tâm Milestone 2 |
 | :--- | :--- | :--- | :--- | :--- |
 | **TV1** | 24120372 | Kiến trúc trưởng, Hợp đồng & Orchestrator | Thiết kế hệ thống, Hợp đồng MS1, Discovery, Crawler Orchestrator | Hợp đồng MS2, TeX Resolver đa file, Pipeline Orchestrator (`pipeline/parse.py`) |
-| **TV2** | 24120072 | Phân tích Cú pháp Phân cấp & Kỹ thuật Dữ liệu | Trích xuất Metadata arXiv, Thẩm định nguồn TeX | Bộ phân tích cây phân cấp (`hierarchy.py`), Ngăn xếp thứ bậc tiêu đề, Nhận diện tiêu đề PRL |
-| **TV3** | 24120318 | Chuẩn hóa Văn bản, Toán học & Xử lý Ngôn ngữ | Semantic Scholar API Client, Làm sạch dữ liệu tác giả | Chuẩn hóa văn bản TeX đa tầng (`normalization.py`), Masking toán học tức thời, Phân đoạn câu |
+| **TV2** | 24120072 | Phân tích Cú pháp Phân cấp & Kỹ thuật Dữ liệu | Tải source theo từng phiên bản, HTTP streaming, SHA-256 và lưu trữ raw source | Bộ phân tích cây phân cấp (`hierarchy.py`), Ngăn xếp thứ bậc tiêu đề, Nhận diện tiêu đề PRL |
+| **TV3** | 24120318 | Chuẩn hóa Văn bản, Toán học & Xử lý Ngôn ngữ | Giải nén source an toàn, lọc tệp TeX/BibTeX, tổ chức corpus và sidecar | Chuẩn hóa văn bản TeX đa tầng (`normalization.py`), Masking toán học tức thời, Phân đoạn câu |
 | **TV4** | 23122031 | Trích xuất Trích dẫn & Khử trùng lặp Xuyên phiên bản | Trích xuất References thô, Hợp nhất metadata | Bộ trích xuất BibTeX (`bibliography.py`), Khử trùng lặp 2 cấp độ & Đổi tên `\cite{}` (`deduplication.py`) |
 | **TV5** | 24120330 | Thẩm định Chất lượng (QA Lead) & Hiệu năng | Thẩm định chất lượng MS1, Giám sát tài nguyên phần cứng | Động cơ kiểm định QA MS2 (`validation.py`), Khung Benchmark (`benchmark.py`), Báo cáo Jupyter Book |
 
