@@ -18,4 +18,11 @@ chapters:
       - file: milestone2/statistics
       - file: milestone2/performance
       - file: milestone2/discussion
+  - file: milestone3/index
+    sections:
+      - file: milestone3/introduction
+      - file: milestone3/methodology
+      - file: milestone3/evaluation
+      - file: milestone3/hf-dataset
+      - file: milestone3/discussion
   - file: references
