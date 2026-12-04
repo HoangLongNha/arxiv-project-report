@@ -17,8 +17,13 @@
 - [psutil — Cross-platform process and system monitoring in Python](https://psutil.readthedocs.io/en/latest/#process-class)
 - [Python time.perf_counter — High-precision wall-clock time](https://docs.python.org/3/library/time.html#time.perf_counter)
 - [Jupyter Book — Interactive computational document publishing](https://jupyterbook.org/v1/content/execute.html)
+- [scikit-learn — Machine Learning in Python](https://scikit-learn.org/stable/)
+- [LightGBM — Gradient Boosting Framework & LambdaMART](https://lightgbm.readthedocs.io/en/latest/)
+- [Apache Parquet & Hugging Face Datasets](https://huggingface.co/docs/datasets/index)
 
 ## 4. Tài liệu Kỹ thuật Nội bộ Dự án
 - [Source Code Repository của Nhóm](https://github.com/LeoTkiet/arxiv-data-science)
 - [Đặc tả Hợp đồng Dữ liệu Milestone 2 (`docs/MS2_CONTRACTS.md`)](https://github.com/LeoTkiet/arxiv-data-science/blob/main/docs/MS2_CONTRACTS.md)
 - [Biên bản Bàn giao & Nghiệm thu Tích hợp Milestone 2 (`docs/MS2_HANDOFF.md`)](https://github.com/LeoTkiet/arxiv-data-science/blob/main/docs/MS2_HANDOFF.md)
+- [Đặc tả Hợp đồng Dữ liệu Milestone 3 (`docs/MS3_CONTRACTS.md`)](https://github.com/LeoTkiet/arxiv-data-science/blob/main/docs/MS3_CONTRACTS.md)
+- [Model Card & Từ điển 16 Đặc trưng Milestone 3 (`docs/matching/model_card.md`)](https://github.com/LeoTkiet/arxiv-data-science/blob/main/docs/matching/model_card.md)

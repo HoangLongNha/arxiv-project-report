@@ -1,0 +1,908 @@
+{
+  "schema_version": "3.0",
+  "data_status": "verified_huggingface_exports_and_frozen_model",
+  "export_date_utc": "2026-11-27",
+  "provenance": {
+    "code_commit": "ec60057f386b34ee1555c1f0ffa60f1719e61a35",
+    "group_split_id": "7a08e01a4975fefcd37ee619319cef72549e99304b5c16e367655b212bc75be1",
+    "label_snapshot_id": "labels-3c50644b9c964edf",
+    "feature_schema_id": "5176b5c594d38654b01ab708ab15b9483ccc7a35a1057397e80d9fbd7025ba50",
+    "tv4_zip_sha256": "aeb3c664b421c224475365fda02daa928d6493d7a0d8380e8051584a154960f7",
+    "model_id": "logreg-53571b7d07e5",
+    "model_kind": "logreg",
+    "model_sha256": "070ec4b34c6c8e78a7638b08f6960716d247bc60b6250a71b98cd4bd39ba6cec",
+    "split_seed": 42,
+    "group_size": 5,
+    "stratify": true
+  },
+  "official_group_benchmark": {
+    "total_split_publications": 3696,
+    "train_publications": 3676,
+    "valid_publications": 10,
+    "valid_manual_publications": 5,
+    "valid_auto_publications": 5,
+    "test_publications": 10,
+    "test_manual_publications": 5,
+    "test_auto_publications": 5,
+    "manual_pool_publications": 25,
+    "eligible_tex_publications_from_ms2": 16321,
+    "non_manual_eligible_publications": 16296,
+    "auto_pool_min_quota": 1630,
+    "approx_train_candidate_pairs": 3700000,
+    "num_features": 16,
+    "valid_queries": 411,
+    "valid_matched_queries": 91,
+    "valid_unmatched_queries": 320,
+    "group_valid_mrr_at_5": 0.221411,
+    "valid_rank1_on_matched_pct": 100.0,
+    "test_queries": 418,
+    "test_matched_queries": 162,
+    "test_unmatched_queries": 256,
+    "group_test_mrr_at_5": 0.38756,
+    "test_rank1_on_matched_pct": 100.0
+  },
+  "model_comparison": [
+    {
+      "model_family": "Heuristic Baseline",
+      "setting": "Fixed 3-tier rule (baseline.py)",
+      "valid_mrr_at_5": 0.221411,
+      "valid_hit_at_1_matched": "91 / 91 (100%)",
+      "selected": false,
+      "frozen_test_mrr_at_5": null,
+      "selection_note": "Đạt trần valid (91/411); dùng làm mốc đối chứng không học"
+    },
+    {
+      "model_family": "Logistic Regression",
+      "setting": "C=0.01, class_weight='balanced', StandardScaler",
+      "valid_mrr_at_5": 0.221411,
+      "valid_hit_at_1_matched": "91 / 91 (100%)",
+      "selected": true,
+      "frozen_test_mrr_at_5": 0.38756,
+      "selection_note": "Được chọn theo quy tắc hòa điểm ưu tiên mô hình đơn giản hơn (logreg-53571b7d07e5)"
+    },
+    {
+      "model_family": "Random Forest",
+      "setting": "200 trees, max_samples=0.2, class_weight='balanced'",
+      "valid_mrr_at_5": 0.221411,
+      "valid_hit_at_1_matched": "91 / 91 (100%)",
+      "selected": false,
+      "frozen_test_mrr_at_5": null,
+      "selection_note": "Hòa trần valid (91/91 hạng 1)"
+    },
+    {
+      "model_family": "HistGradientBoosting",
+      "setting": "300 iter, lr in {0.05, 0.1}",
+      "valid_mrr_at_5": 0.221411,
+      "valid_hit_at_1_matched": "91 / 91 (100%)",
+      "selected": false,
+      "frozen_test_mrr_at_5": null,
+      "selection_note": "Hòa trần valid (91/91 hạng 1)"
+    },
+    {
+      "model_family": "LightGBM LambdaMART",
+      "setting": "300 trees, query-grouped lambdarank",
+      "valid_mrr_at_5": 0.221411,
+      "valid_hit_at_1_matched": "91 / 91 (100%)",
+      "selected": false,
+      "frozen_test_mrr_at_5": null,
+      "selection_note": "Hòa trần valid (91/91 hạng 1)"
+    }
+  ],
+  "published_hf_repos": [
+    {
+      "repo_owner_slot": "TV1",
+      "repo_id": "leotkiet911/hcmus-arxiv-group6-tv1-24120356",
+      "repo_url": "https://huggingface.co/datasets/leotkiet911/hcmus-arxiv-group6-tv1-24120356",
+      "expected_member_range": "2508.12872:2508.17871",
+      "manifest_member": "TV1",
+      "manifest_member_range": "2508.12872:2508.17871",
+      "export_scope": "split_only",
+      "exported_at_utc": "2026-11-27T05:26:24.299410+00:00",
+      "member_split_id": "3bacb67edfc43149ed42a161fdd9e95bb55890a19fa3dc26d02af285cb177a58",
+      "readback_verified": true,
+      "ready_for_hf_upload": true,
+      "validation_valid": true,
+      "validation_errors_count": 0,
+      "validation_warnings_count": 0,
+      "total_rows": 694095,
+      "total_shards": 11,
+      "total_bytes": 0,
+      "total_mib": 0.0,
+      "tables": {
+        "papers": {
+          "rows": 0,
+          "shards": 1,
+          "bytes": 0,
+          "mib": 0.0
+        },
+        "references": {
+          "rows": 0,
+          "shards": 1,
+          "bytes": 0,
+          "mib": 0.0
+        },
+        "elements": {
+          "rows": 0,
+          "shards": 3,
+          "bytes": 0,
+          "mib": 0.0
+        },
+        "hierarchy": {
+          "rows": 0,
+          "shards": 4,
+          "bytes": 0,
+          "mib": 0.0
+        },
+        "bibtex": {
+          "rows": 0,
+          "shards": 1,
+          "bytes": 0,
+          "mib": 0.0
+        },
+        "predictions": {
+          "rows": 0,
+          "shards": 1,
+          "bytes": 0,
+          "mib": 0.0
+        }
+      },
+      "partition_counts": {
+        "train": {
+          "rows": 33553,
+          "publications": 750
+        },
+        "valid": {
+          "rows": 52,
+          "publications": 1
+        },
+        "test": {
+          "rows": 98,
+          "publications": 3
+        }
+      },
+      "member_metrics": {
+        "valid_mrr_at_5": 0.019230769230769232,
+        "test_mrr_at_5": 0.30612244897959184
+      },
+      "ref_stats": {
+        "input_rows": 24284,
+        "published_rows": 10753,
+        "excluded_non_arxiv": 13531,
+        "collapsed_duplicates": 0
+      },
+      "predictions_eval": {
+        "train": {
+          "publications": 750,
+          "queries": 33553,
+          "matched_queries": 8006,
+          "unmatched_queries": 25547,
+          "ceiling_mrr_at_5": 0.238608,
+          "mrr_at_5": 0.238403,
+          "mrr_at_5_matched_only": 0.999144,
+          "hit_at_1": 7997,
+          "hit_at_3": 8001,
+          "hit_at_5": 8004,
+          "misses": 2,
+          "rank_counts": {
+            "1": 7997,
+            "2": 1,
+            "3": 3,
+            "4": 1,
+            "5": 2,
+            "miss": 2
+          }
+        },
+        "valid": {
+          "publications": 1,
+          "queries": 52,
+          "matched_queries": 1,
+          "unmatched_queries": 51,
+          "ceiling_mrr_at_5": 0.019231,
+          "mrr_at_5": 0.019231,
+          "mrr_at_5_matched_only": 1.0,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "misses": 0,
+          "rank_counts": {
+            "1": 1,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "miss": 0
+          }
+        },
+        "test": {
+          "publications": 3,
+          "queries": 98,
+          "matched_queries": 30,
+          "unmatched_queries": 68,
+          "ceiling_mrr_at_5": 0.306122,
+          "mrr_at_5": 0.306122,
+          "mrr_at_5_matched_only": 1.0,
+          "hit_at_1": 30,
+          "hit_at_3": 30,
+          "hit_at_5": 30,
+          "misses": 0,
+          "rank_counts": {
+            "1": 30,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "miss": 0
+          }
+        }
+      },
+      "is_duplicate_of_tv1_split": false
+    },
+    {
+      "repo_owner_slot": "TV2",
+      "repo_id": "KoasInHCMUS/hcmus-arxiv-group6-tv2",
+      "repo_url": "https://huggingface.co/datasets/KoasInHCMUS/hcmus-arxiv-group6-tv2",
+      "expected_member_range": "2506.15788:2506.20787",
+      "manifest_member": "TV2",
+      "manifest_member_range": "2506.15788:2506.20787",
+      "export_scope": "all_available",
+      "exported_at_utc": "2026-11-27T05:05:37.375905+00:00",
+      "member_split_id": "d9558f34060129f85031fc6a468fcaba563a501694e1af5d8a31ccecb3646d54",
+      "readback_verified": true,
+      "ready_for_hf_upload": true,
+      "validation_valid": true,
+      "validation_errors_count": 0,
+      "validation_warnings_count": 0,
+      "total_rows": 3388477,
+      "total_shards": 37,
+      "total_bytes": 0,
+      "total_mib": 0.0,
+      "tables": {
+        "papers": {
+          "rows": 0,
+          "shards": 1,
+          "bytes": 0,
+          "mib": 0.0
+        },
+        "references": {
+          "rows": 0,
+          "shards": 1,
+          "bytes": 0,
+          "mib": 0.0
+        },
+        "elements": {
+          "rows": 0,
+          "shards": 13,
+          "bytes": 0,
+          "mib": 0.0
+        },
+        "hierarchy": {
+          "rows": 0,
+          "shards": 19,
+          "bytes": 0,
+          "mib": 0.0
+        },
+        "bibtex": {
+          "rows": 0,
+          "shards": 2,
+          "bytes": 0,
+          "mib": 0.0
+        },
+        "predictions": {
+          "rows": 0,
+          "shards": 1,
+          "bytes": 0,
+          "mib": 0.0
+        }
+      },
+      "partition_counts": {
+        "train": {
+          "rows": 16545,
+          "publications": 404
+        },
+        "valid": {
+          "rows": 31,
+          "publications": 1
+        },
+        "test": {
+          "rows": 112,
+          "publications": 2
+        }
+      },
+      "member_metrics": {
+        "valid_mrr_at_5": 0.3548387096774194,
+        "test_mrr_at_5": 0.6875
+      },
+      "ref_stats": {
+        "input_rows": 131065,
+        "published_rows": 64848,
+        "excluded_non_arxiv": 66217,
+        "collapsed_duplicates": 0
+      },
+      "predictions_eval": {
+        "train": {
+          "publications": 404,
+          "queries": 16545,
+          "matched_queries": 4486,
+          "unmatched_queries": 12059,
+          "ceiling_mrr_at_5": 0.271139,
+          "mrr_at_5": 0.270354,
+          "mrr_at_5_matched_only": 0.997102,
+          "hit_at_1": 4470,
+          "hit_at_3": 4476,
+          "hit_at_5": 4478,
+          "misses": 8,
+          "rank_counts": {
+            "1": 4470,
+            "2": 3,
+            "3": 3,
+            "4": 2,
+            "5": 0,
+            "miss": 8
+          }
+        },
+        "valid": {
+          "publications": 1,
+          "queries": 31,
+          "matched_queries": 11,
+          "unmatched_queries": 20,
+          "ceiling_mrr_at_5": 0.354839,
+          "mrr_at_5": 0.354839,
+          "mrr_at_5_matched_only": 1.0,
+          "hit_at_1": 11,
+          "hit_at_3": 11,
+          "hit_at_5": 11,
+          "misses": 0,
+          "rank_counts": {
+            "1": 11,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "miss": 0
+          }
+        },
+        "test": {
+          "publications": 2,
+          "queries": 112,
+          "matched_queries": 77,
+          "unmatched_queries": 35,
+          "ceiling_mrr_at_5": 0.6875,
+          "mrr_at_5": 0.6875,
+          "mrr_at_5_matched_only": 1.0,
+          "hit_at_1": 77,
+          "hit_at_3": 77,
+          "hit_at_5": 77,
+          "misses": 0,
+          "rank_counts": {
+            "1": 77,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "miss": 0
+          }
+        }
+      },
+      "is_duplicate_of_tv1_split": false
+    },
+    {
+      "repo_owner_slot": "TV3",
+      "repo_id": "ZanHop/hcmus-arxiv-group6-tv3",
+      "repo_url": "https://huggingface.co/datasets/ZanHop/hcmus-arxiv-group6-tv3",
+      "expected_member_range": "2411.08799:2411.13798",
+      "manifest_member": "TV3",
+      "manifest_member_range": "2411.08799:2411.13798",
+      "export_scope": "split_only",
+      "exported_at_utc": "2026-11-27T05:07:15.597960+00:00",
+      "member_split_id": "d99e0dd8c5287155f677657aeb14dd579263ded2ee181a7db013bc0929946bbb",
+      "readback_verified": true,
+      "ready_for_hf_upload": true,
+      "validation_valid": true,
+      "validation_errors_count": 0,
+      "validation_warnings_count": 0,
+      "total_rows": 841420,
+      "total_shards": 13,
+      "total_bytes": 0,
+      "total_mib": 0.0,
+      "tables": {
+        "papers": {
+          "rows": 0,
+          "shards": 1,
+          "bytes": 0,
+          "mib": 0.0
+        },
+        "references": {
+          "rows": 0,
+          "shards": 1,
+          "bytes": 0,
+          "mib": 0.0
+        },
+        "elements": {
+          "rows": 0,
+          "shards": 4,
+          "bytes": 0,
+          "mib": 0.0
+        },
+        "hierarchy": {
+          "rows": 0,
+          "shards": 5,
+          "bytes": 0,
+          "mib": 0.0
+        },
+        "bibtex": {
+          "rows": 0,
+          "shards": 1,
+          "bytes": 0,
+          "mib": 0.0
+        },
+        "predictions": {
+          "rows": 0,
+          "shards": 1,
+          "bytes": 0,
+          "mib": 0.0
+        }
+      },
+      "partition_counts": {
+        "train": {
+          "rows": 35797,
+          "publications": 859
+        },
+        "valid": {
+          "rows": 227,
+          "publications": 4
+        },
+        "test": {
+          "rows": 58,
+          "publications": 2
+        }
+      },
+      "member_metrics": {
+        "valid_mrr_at_5": 0.16740088105726872,
+        "test_mrr_at_5": 0.603448275862069
+      },
+      "ref_stats": {
+        "input_rows": 22237,
+        "published_rows": 10263,
+        "excluded_non_arxiv": 11974,
+        "collapsed_duplicates": 0
+      },
+      "predictions_eval": {
+        "train": {
+          "publications": 859,
+          "queries": 35797,
+          "matched_queries": 7920,
+          "unmatched_queries": 27877,
+          "ceiling_mrr_at_5": 0.221248,
+          "mrr_at_5": 0.221029,
+          "mrr_at_5_matched_only": 0.999011,
+          "hit_at_1": 7908,
+          "hit_at_3": 7917,
+          "hit_at_5": 7917,
+          "misses": 3,
+          "rank_counts": {
+            "1": 7908,
+            "2": 7,
+            "3": 2,
+            "4": 0,
+            "5": 0,
+            "miss": 3
+          }
+        },
+        "valid": {
+          "publications": 4,
+          "queries": 227,
+          "matched_queries": 38,
+          "unmatched_queries": 189,
+          "ceiling_mrr_at_5": 0.167401,
+          "mrr_at_5": 0.167401,
+          "mrr_at_5_matched_only": 1.0,
+          "hit_at_1": 38,
+          "hit_at_3": 38,
+          "hit_at_5": 38,
+          "misses": 0,
+          "rank_counts": {
+            "1": 38,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "miss": 0
+          }
+        },
+        "test": {
+          "publications": 2,
+          "queries": 58,
+          "matched_queries": 35,
+          "unmatched_queries": 23,
+          "ceiling_mrr_at_5": 0.603448,
+          "mrr_at_5": 0.603448,
+          "mrr_at_5_matched_only": 1.0,
+          "hit_at_1": 35,
+          "hit_at_3": 35,
+          "hit_at_5": 35,
+          "misses": 0,
+          "rank_counts": {
+            "1": 35,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "miss": 0
+          }
+        }
+      },
+      "is_duplicate_of_tv1_split": false
+    },
+    {
+      "repo_owner_slot": "TV4",
+      "repo_id": "nguyenhh3305/hcmus-arxiv-group6-23122031",
+      "repo_url": "https://huggingface.co/datasets/nguyenhh3305/hcmus-arxiv-group6-23122031",
+      "expected_member_range": "2410.18025:2410.23024",
+      "manifest_member": "TV1",
+      "manifest_member_range": "2508.12872:2508.17871",
+      "export_scope": "all_available",
+      "exported_at_utc": "2026-11-27T04:34:53.105736+00:00",
+      "member_split_id": "3bacb67edfc43149ed42a161fdd9e95bb55890a19fa3dc26d02af285cb177a58",
+      "readback_verified": true,
+      "ready_for_hf_upload": true,
+      "validation_valid": true,
+      "validation_errors_count": 0,
+      "validation_warnings_count": 0,
+      "total_rows": 3452314,
+      "total_shards": 37,
+      "total_bytes": 0,
+      "total_mib": 0.0,
+      "tables": {
+        "papers": {
+          "rows": 0,
+          "shards": 1,
+          "bytes": 0,
+          "mib": 0.0
+        },
+        "references": {
+          "rows": 0,
+          "shards": 1,
+          "bytes": 0,
+          "mib": 0.0
+        },
+        "elements": {
+          "rows": 0,
+          "shards": 13,
+          "bytes": 0,
+          "mib": 0.0
+        },
+        "hierarchy": {
+          "rows": 0,
+          "shards": 19,
+          "bytes": 0,
+          "mib": 0.0
+        },
+        "bibtex": {
+          "rows": 0,
+          "shards": 2,
+          "bytes": 0,
+          "mib": 0.0
+        },
+        "predictions": {
+          "rows": 0,
+          "shards": 1,
+          "bytes": 0,
+          "mib": 0.0
+        }
+      },
+      "partition_counts": {
+        "train": {
+          "rows": 33553,
+          "publications": 750
+        },
+        "valid": {
+          "rows": 52,
+          "publications": 1
+        },
+        "test": {
+          "rows": 98,
+          "publications": 3
+        }
+      },
+      "member_metrics": {
+        "valid_mrr_at_5": 0.019230769230769232,
+        "test_mrr_at_5": 0.30612244897959184
+      },
+      "ref_stats": {
+        "input_rows": 134978,
+        "published_rows": 65862,
+        "excluded_non_arxiv": 69116,
+        "collapsed_duplicates": 0
+      },
+      "predictions_eval": {
+        "train": {
+          "publications": 750,
+          "queries": 33553,
+          "matched_queries": 8006,
+          "unmatched_queries": 25547,
+          "ceiling_mrr_at_5": 0.238608,
+          "mrr_at_5": 0.238403,
+          "mrr_at_5_matched_only": 0.999144,
+          "hit_at_1": 7997,
+          "hit_at_3": 8001,
+          "hit_at_5": 8004,
+          "misses": 2,
+          "rank_counts": {
+            "1": 7997,
+            "2": 1,
+            "3": 3,
+            "4": 1,
+            "5": 2,
+            "miss": 2
+          }
+        },
+        "valid": {
+          "publications": 1,
+          "queries": 52,
+          "matched_queries": 1,
+          "unmatched_queries": 51,
+          "ceiling_mrr_at_5": 0.019231,
+          "mrr_at_5": 0.019231,
+          "mrr_at_5_matched_only": 1.0,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "misses": 0,
+          "rank_counts": {
+            "1": 1,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "miss": 0
+          }
+        },
+        "test": {
+          "publications": 3,
+          "queries": 98,
+          "matched_queries": 30,
+          "unmatched_queries": 68,
+          "ceiling_mrr_at_5": 0.306122,
+          "mrr_at_5": 0.306122,
+          "mrr_at_5_matched_only": 1.0,
+          "hit_at_1": 30,
+          "hit_at_3": 30,
+          "hit_at_5": 30,
+          "misses": 0,
+          "rank_counts": {
+            "1": 30,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "miss": 0
+          }
+        }
+      },
+      "is_duplicate_of_tv1_split": true
+    },
+    {
+      "repo_owner_slot": "TV5",
+      "repo_id": "HoangLong166/hcmus-arxiv-group6-tv5",
+      "repo_url": "https://huggingface.co/datasets/HoangLong166/hcmus-arxiv-group6-tv5",
+      "expected_member_range": "2410.03025:2410.08024",
+      "manifest_member": "TV5",
+      "manifest_member_range": "2410.03025:2410.08024",
+      "export_scope": "split_only",
+      "exported_at_utc": "2026-11-27T02:17:43.155017+00:00",
+      "member_split_id": "64d17bbe3fa2b0996e223c3de7ebe6c286044d03c348d0a00469f36b340abd2c",
+      "readback_verified": true,
+      "ready_for_hf_upload": true,
+      "validation_valid": true,
+      "validation_errors_count": 0,
+      "validation_warnings_count": 0,
+      "total_rows": 647864,
+      "total_shards": 10,
+      "total_bytes": 0,
+      "total_mib": 0.0,
+      "tables": {
+        "papers": {
+          "rows": 0,
+          "shards": 1,
+          "bytes": 0,
+          "mib": 0.0
+        },
+        "references": {
+          "rows": 0,
+          "shards": 1,
+          "bytes": 0,
+          "mib": 0.0
+        },
+        "elements": {
+          "rows": 0,
+          "shards": 3,
+          "bytes": 0,
+          "mib": 0.0
+        },
+        "hierarchy": {
+          "rows": 0,
+          "shards": 3,
+          "bytes": 0,
+          "mib": 0.0
+        },
+        "bibtex": {
+          "rows": 0,
+          "shards": 1,
+          "bytes": 0,
+          "mib": 0.0
+        },
+        "predictions": {
+          "rows": 0,
+          "shards": 1,
+          "bytes": 0,
+          "mib": 0.0
+        }
+      },
+      "partition_counts": {
+        "train": {
+          "rows": 36792,
+          "publications": 831
+        },
+        "valid": {
+          "rows": 30,
+          "publications": 1
+        },
+        "test": {
+          "rows": 150,
+          "publications": 3
+        }
+      },
+      "member_metrics": {
+        "valid_mrr_at_5": 0.3,
+        "test_mrr_at_5": 0.13333333333333333
+      },
+      "ref_stats": {
+        "input_rows": 26216,
+        "published_rows": 12515,
+        "excluded_non_arxiv": 13701,
+        "collapsed_duplicates": 0
+      },
+      "predictions_eval": {
+        "train": {
+          "publications": 831,
+          "queries": 36792,
+          "matched_queries": 9434,
+          "unmatched_queries": 27358,
+          "ceiling_mrr_at_5": 0.256414,
+          "mrr_at_5": 0.256255,
+          "mrr_at_5_matched_only": 0.999376,
+          "hit_at_1": 9425,
+          "hit_at_3": 9431,
+          "hit_at_5": 9433,
+          "misses": 1,
+          "rank_counts": {
+            "1": 9425,
+            "2": 4,
+            "3": 2,
+            "4": 1,
+            "5": 1,
+            "miss": 1
+          }
+        },
+        "valid": {
+          "publications": 1,
+          "queries": 30,
+          "matched_queries": 9,
+          "unmatched_queries": 21,
+          "ceiling_mrr_at_5": 0.3,
+          "mrr_at_5": 0.3,
+          "mrr_at_5_matched_only": 1.0,
+          "hit_at_1": 9,
+          "hit_at_3": 9,
+          "hit_at_5": 9,
+          "misses": 0,
+          "rank_counts": {
+            "1": 9,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "miss": 0
+          }
+        },
+        "test": {
+          "publications": 3,
+          "queries": 150,
+          "matched_queries": 20,
+          "unmatched_queries": 130,
+          "ceiling_mrr_at_5": 0.133333,
+          "mrr_at_5": 0.133333,
+          "mrr_at_5_matched_only": 1.0,
+          "hit_at_1": 20,
+          "hit_at_3": 20,
+          "hit_at_5": 20,
+          "misses": 0,
+          "rank_counts": {
+            "1": 20,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "miss": 0
+          }
+        }
+      },
+      "is_duplicate_of_tv1_split": false
+    }
+  ],
+  "unique_published_splits_eval": {
+    "included_manifest_members": [
+      "TV1",
+      "TV2",
+      "TV3",
+      "TV5"
+    ],
+    "missing_from_hf_hub_member": "TV4 (2410.18025:2410.23024)",
+    "audit_note": "Repo Hugging Face của TV4 (nguyenhh3305/hcmus-arxiv-group6-23122031) có manifest ghi nhận member='tv1' (dải 2508.12872:2508.17871, export_scope='all_available', 3.323 bài báo, 33.703 predictions trùng khớp member_split_id với TV1). Do đó, tổng hợp cấp split trên HF Hub đã khử trùng lặp TV1 và chỉ cộng 4 dải thành viên độc nhất (TV1, TV2, TV3, TV5: 2.861 bài split, bao phủ 10/10 bài test và 7/10 bài valid); 835 bài split còn lại (832 train + 3 valid) thuộc dải TV4 đã nằm trong benchmark toàn nhóm 3.696 bài.",
+    "partitions": {
+      "train": {
+        "publications": 2844,
+        "queries": 122687,
+        "matched_queries": 29846,
+        "unmatched_queries": 92841,
+        "ceiling_mrr_at_5": 0.243269,
+        "mrr_at_5": 0.242996,
+        "mrr_at_5_matched_only": 0.998875,
+        "hit_at_1": 29800,
+        "hit_at_3": 29825,
+        "hit_at_5": 29832,
+        "misses": 14,
+        "rank_counts": {
+          "1": 29800,
+          "2": 15,
+          "3": 10,
+          "4": 4,
+          "5": 3,
+          "miss": 14
+        }
+      },
+      "valid": {
+        "publications": 7,
+        "queries": 340,
+        "matched_queries": 59,
+        "unmatched_queries": 281,
+        "ceiling_mrr_at_5": 0.173529,
+        "mrr_at_5": 0.173529,
+        "mrr_at_5_matched_only": 1.0,
+        "hit_at_1": 59,
+        "hit_at_3": 59,
+        "hit_at_5": 59,
+        "misses": 0,
+        "rank_counts": {
+          "1": 59,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "miss": 0
+        }
+      },
+      "test": {
+        "publications": 10,
+        "queries": 418,
+        "matched_queries": 162,
+        "unmatched_queries": 256,
+        "ceiling_mrr_at_5": 0.38756,
+        "mrr_at_5": 0.38756,
+        "mrr_at_5_matched_only": 1.0,
+        "hit_at_1": 162,
+        "hit_at_3": 162,
+        "hit_at_5": 162,
+        "misses": 0,
+        "rank_counts": {
+          "1": 162,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "miss": 0
+        }
+      }
+    }
+  }
+}
